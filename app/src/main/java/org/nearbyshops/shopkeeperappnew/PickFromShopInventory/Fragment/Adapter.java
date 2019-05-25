@@ -54,13 +54,14 @@ class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
 
         View view = null;
 
+
         if(viewType==VIEW_TYPE_ORDER)
         {
             return ViewHolderOrder.create(parent,parent.getContext(),fragment);
         }
         else if(viewType == VIEW_TYPE_ORDER_WITH_BUTTON)
         {
-            return ViewHolderOrderButtonSingle.create(parent,parent.getContext(),fragment);
+            return ViewHolderOrderButtonSingle.create(parent,parent.getContext(),fragment,false);
         }
         else if(viewType == VIEW_TYPE_ORDER_SELECTABLE)
         {
@@ -121,10 +122,36 @@ class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
 
                     return VIEW_TYPE_ORDER_DELIVERY_PROFILE;
                 }
+                else if(((Order) dataset.get(position)).getStatusHomeDelivery()==OrderStatusHomeDelivery.OUT_FOR_DELIVERY)
+                {
+
+                    return VIEW_TYPE_ORDER_DELIVERY_PROFILE;
+                }
+                else if(((Order) dataset.get(position)).getStatusHomeDelivery()==OrderStatusHomeDelivery.RETURN_REQUESTED)
+                {
+
+                    return VIEW_TYPE_ORDER_DELIVERY_PROFILE;
+                }
+                else if(((Order) dataset.get(position)).getStatusHomeDelivery()==OrderStatusHomeDelivery.RETURNED_ORDERS)
+                {
+
+                    return VIEW_TYPE_ORDER_SELECTABLE;
+                }
+                else if(((Order) dataset.get(position)).getStatusHomeDelivery()==OrderStatusHomeDelivery.DELIVERED)
+                {
+
+                    return VIEW_TYPE_ORDER_DELIVERY_PROFILE;
+                }
+                else if(((Order) dataset.get(position)).getStatusHomeDelivery()==OrderStatusHomeDelivery.PAYMENT_RECEIVED)
+                {
+
+                    return VIEW_TYPE_ORDER;
+                }
                 else
                 {
                     return VIEW_TYPE_ORDER_WITH_BUTTON;
                 }
+
             }
 
         }
@@ -187,13 +214,18 @@ class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
 
 
 
+
+
+
     public void setLoadMore(boolean loadMore)
     {
         this.loadMore = loadMore;
     }
 
 
-        Map<Integer, Order> getSelectedOrders() {
+
+
+    Map<Integer, Order> getSelectedOrders() {
         return selectedOrders;
     }
 
