@@ -47,7 +47,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class OrderHistoryFragmentNew extends Fragment implements SwipeRefreshLayout.OnRefreshListener, NotifySort, NotifySearch, ViewHolderOrder.ListItemClick {
+public class OrderHistoryFragment extends Fragment implements SwipeRefreshLayout.OnRefreshListener, NotifySort, NotifySearch, ViewHolderOrder.ListItemClick {
 
 
 
@@ -82,7 +82,7 @@ public class OrderHistoryFragmentNew extends Fragment implements SwipeRefreshLay
 
 
 
-    public OrderHistoryFragmentNew() {
+    public OrderHistoryFragment() {
 
         DaggerComponentBuilder.getInstance()
                 .getNetComponent()
@@ -91,8 +91,8 @@ public class OrderHistoryFragmentNew extends Fragment implements SwipeRefreshLay
     }
 
 
-    public static OrderHistoryFragmentNew newInstance() {
-        OrderHistoryFragmentNew fragment = new OrderHistoryFragmentNew();
+    public static OrderHistoryFragment newInstance() {
+        OrderHistoryFragment fragment = new OrderHistoryFragment();
         Bundle args = new Bundle();
         fragment.setArguments(args);
         return fragment;
