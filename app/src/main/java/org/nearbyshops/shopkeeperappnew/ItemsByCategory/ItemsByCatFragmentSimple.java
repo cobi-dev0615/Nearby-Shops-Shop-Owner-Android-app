@@ -53,7 +53,9 @@ import java.util.Map;
  * Created by sumeet on 2/12/16.
  */
 
-public class ItemsByCatFragmentSimple extends Fragment implements SwipeRefreshLayout.OnRefreshListener, ViewHolderItemCategory.ListItemClick, ViewHolderItemSimple.ListItemClick, NotifyBackPressed, NotifySort, NotifyFABClick, NotifySearch {
+public class ItemsByCatFragmentSimple extends Fragment implements SwipeRefreshLayout.OnRefreshListener,
+        ViewHolderItemCategory.ListItemClick, ViewHolderItemSimple.ListItemClick,
+        NotifyBackPressed, NotifySort, NotifyFABClick, NotifySearch {
 
 
 
@@ -425,7 +427,9 @@ public class ItemsByCatFragmentSimple extends Fragment implements SwipeRefreshLa
 
 
 
-    void makeRequestItemCategory()
+
+
+    private void makeRequestItemCategory()
     {
 
 
@@ -660,7 +664,7 @@ public class ItemsByCatFragmentSimple extends Fragment implements SwipeRefreshLa
         {
             endPointCall = itemService.getItemsOuterJoin(
                     currentCategory.getItemCategoryID(),
-                    null,
+                    false,null,
                     current_sort,
                     limit_item,offset_item, null);
         }
@@ -668,7 +672,7 @@ public class ItemsByCatFragmentSimple extends Fragment implements SwipeRefreshLa
         {
             endPointCall = itemService.getItemsOuterJoin(
                     null,
-                    searchQuery,
+                    false, searchQuery,
                     current_sort,
                     limit_item,offset_item, null);
         }
